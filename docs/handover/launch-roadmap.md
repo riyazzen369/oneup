@@ -1,4 +1,4 @@
-# OneUP: production launch roadmap, framework and budget (v3: paid consults with therapists and doctors)
+# OneUP: production launch roadmap, framework and budget (v4: paid consults, owner is the developer)
 
 Purpose: take OneUP from the current demo-mode build (0.3.0+28) to live listings on Google Play and the Apple App Store, India only, at the lowest sensible cost, **with paid per-session consultations with therapists, psychologists and doctors**.
 
@@ -16,6 +16,7 @@ Purpose: take OneUP from the current demo-mode build (0.3.0+28) to live listings
 | 4 | **Admin and consultant portal** | One separate web portal with two roles (admin, consultant). Section 5. |
 | 5 | **India only** | English at launch. Stores set to India. INR only. India rules apply (DPDP Act, GST, telemedicine, SMS registration). |
 | 6 | **Publisher: Stellar Agents** | See "Must confirm". |
+| 9 | **You are the developer** (confirmed) | No developer or contractor cost in the budget. The timeline is one person's schedule. |
 | 7 | **Doctors and psychiatrists are listed at launch** (confirmed) | Gated on the lawyer's telemedicine sign-off and verified registrations; if that slips, the launch plan in section 9 (doctors in v1.1) is the fallback. |
 | 8 | **App collects payment and pays consultants out** (confirmed) | Gateway marketplace payouts, platform commission, tax set-up (section 4). |
 
@@ -122,23 +123,23 @@ Sign-in uses Supabase auth with roles stored in a server-controlled field and en
 
 ---
 
-## 6. Timeline: about 18–20 weeks (16 best case, 24 if accounts, gateway activation or legal slip)
+## 6. Timeline: planning figure 24–28 weeks full-time (my estimate, not measured)
 
-Tracks run in parallel. The **critical path** is: company documents → D-U-N-S → Apple/Google organization accounts, and company documents → payment gateway business verification and marketplace-payout activation `[VERIFY: can take weeks]`, plus legal documents and SMS registration.
+You are the only developer, so build phases run one after another instead of in parallel. This figure assumes you work on OneUP full time with AI assistance; at about 20 hours a week, expect roughly double. Outside-party tracks (accounts, gateway approval, legal, clinical, consultant recruiting) run in parallel with your coding and fit inside this window. The **critical path** that must start in week 0 is: company documents → D-U-N-S → Apple and Google organization accounts, and company documents → payment gateway business verification and marketplace-payout activation `[VERIFY: can take weeks]`, plus legal documents and SMS registration.
 
 | Phase | Weeks | Work | Exit gate |
 |---|---|---|---|
-| **0. Accounts and decisions** | 0–3 | Confirm legal entity; start D-U-N-S; enrol Apple and Google as organization; **apply for the payment gateway with marketplace payouts**; create Supabase Pro; buy domain; start SMS DLT registration `[VERIFY]`; engage lawyer, chartered accountant and clinical reviewer; start recruiting consultants | Store accounts approved; gateway application submitted; consultant shortlist |
-| **1. Backend and auth** | 1–7 | Migrations applied; RLS reviewed; phone OTP, Google, Sign in with Apple `[VERIFY]`; deep link tested on devices; backups; staging and production | Sign up, assess, sync, delete my data, sign back in, on both platforms |
-| **2. Free-mode conversion** | 3–9 | Plus features made free or hidden; demo checkout removed; Market coming-soon; all SAMPLE content replaced or removed | No demo payment or SAMPLE content reachable in a release build |
-| **3. Consult marketplace backend** | 5–12 | Tables, booking state machine, payment order and webhook functions, refunds, payouts, video token function, audit log; sandbox payments | Test purchase, refund and payout work end to end in sandbox |
-| **4. Consult app and portal** | 8–15 | Real booking and payment screens, receipts, real video session screen, my-sessions states; consultant and admin portal; consultant onboarding flow | A real test consultant is onboarded, booked, paid, sessioned, paid out |
-| **5. Content, clinical, legal, tax** | 1–14 | Clinical review; consultant verification and agreements; marketplace terms; refund policy; tax set-up; privacy and consent | Written sign-off from clinical reviewer, lawyer and CA |
-| **6. Hardening and security** | 11–16 | Release build fails without keystore; Play App Signing; crash reporting; iOS privacy manifest; accessibility; **limited security review of auth, RLS, payments, webhooks** | Clean release builds; no open high security findings |
-| **7. QA and beta** | 13–18 | Regression; payments sandbox then **a small live-money pilot with a few real consultants and friendly users**; TestFlight and Play closed test (start by week 12 so any required minimum test period finishes in time `[VERIFY]`) | No open critical or high bugs; at least one full real-money session settled and reconciled |
-| **8. Submission and launch** | 17–20 | Listings, privacy and Data-safety answers, health declarations `[VERIFY]`, reviewer notes with a demo account and the licensing and payment explanation; **India only**; staged rollout | Both apps live in India |
+| **0. Accounts and decisions** | 0–3 | Confirm legal entity; start D-U-N-S; enrol Apple and Google as organization; apply for the payment gateway with marketplace payouts; create Supabase Pro; buy domain; start SMS DLT registration `[VERIFY]`; engage lawyer, chartered accountant and clinical reviewer; start recruiting consultants | Store accounts approved; gateway application submitted; consultant shortlist |
+| **1. Backend and auth** | 2–7 | Migrations applied; RLS reviewed; phone OTP, Google, Sign in with Apple `[VERIFY]`; deep link tested on devices; backups; staging and production | Sign up, assess, sync, delete my data, sign back in, on both platforms |
+| **2. Free-mode conversion** | 7–10 | Plus features made free or hidden; demo checkout removed; Market coming-soon; all SAMPLE content replaced or removed; small safe fixes (keystore check, crash reporting, iOS privacy manifest) | No demo payment or SAMPLE content reachable in a release build |
+| **3. Consult marketplace backend** | 10–16 | Tables, booking state machine, payment order and webhook functions, refunds, payouts, video token function, audit log; sandbox payments | Test purchase, refund and payout work end to end in sandbox |
+| **4. Consult app and portal** | 16–22 | Real booking and payment screens, receipts, real video session screen, my-sessions states; consultant and admin portal; consultant onboarding flow | A real test consultant is onboarded, booked, paid, sessioned, paid out |
+| **5. Content, clinical, legal, tax** | 1–22 | Clinical review; consultant verification and agreements; marketplace terms; refund policy; tax set-up; privacy and consent (outside parties, in parallel) | Written sign-off from clinical reviewer, lawyer and CA |
+| **6. Hardening and security** | 22–25 | Accessibility; low-end Android check; limited security review of auth, RLS, payments, webhooks | Clean release builds; no open high security findings |
+| **7. QA and beta** | 24–27 | Regression; payments sandbox, then a small live-money pilot with a few real consultants and friendly users; TestFlight and Play closed test (start by week 22 so any required minimum test period finishes in time `[VERIFY]`) | No open critical or high bugs; at least one full real-money session settled and reconciled |
+| **8. Submission and launch** | 26–28 | Listings, privacy and Data-safety answers, health declarations `[VERIFY]`, reviewer notes with a demo account and the licensing and payment explanation; **India only**; staged rollout | Both apps live in India |
 
-Expect one or two review rounds per store; apps connecting users to healthcare professionals draw closer review.
+**Ways to finish sooner:** ship v1.0 without doctors (section 9), which removes about 3–4 weeks of review risk; keep the AI companion switched off; pilot with only 3–5 consultants. Expect one or two review rounds per store; apps connecting users to healthcare professionals draw closer review.
 
 ---
 
@@ -152,28 +153,24 @@ Expect one or two review rounds per store; apps connecting users to healthcare p
 
 ---
 
-## 8. Budget: minimum viable paid-consult launch (India only)
+## 8. Budget: minimum viable paid-consult launch (India only, you build it)
 
-All INR, **planning estimates** `[VERIFY with quotes]`.
+All INR, **planning estimates** `[VERIFY with quotes]`. **No developer or contractor cost is included**; your own time is not priced here.
 
-### One-time and project costs
+### One-time and project costs (cash)
 
 | Item | Estimate | Assumption |
 |---|---|---|
-| Flutter developer: backend integration, free-mode conversion, booking, payment and video screens, hardening, store submission | ₹4.0 L | 1 developer, 5 months (about ₹80 k per month) |
-| Backend and portal developer (Edge Functions, webhooks, payouts, consultant and admin portal) | ₹1.5 L | About 2 months, part of it by the same developer if skilled |
-| QA, including payment, refund and video testing | ₹0.5 L | |
-| Store graphics, screenshots, listing text | ₹0.4 L | Mostly in-house |
+| QA and device testing | ₹0.4 L | A small paid tester pool for payment, refund and video testing; you do the rest |
+| Store graphics, screenshots, listing text | ₹0.3 L | Mostly in-house |
 | Legal (marketplace terms, consultant agreement, refund policy, privacy, DPDP, telemedicine review) | ₹1.2 L | |
 | Chartered accountant (GST, TDS, invoicing set-up) | ₹0.3 L | |
 | Clinical content review | ₹0.8 L | One qualified psychologist reviewer |
 | Limited security review (auth, RLS, payments) | ₹0.75 L | Strongly recommended before real money moves |
 | Insurance (cyber or professional indemnity) | ₹0.3 L | Optional; `[VERIFY]` need and price |
 | Launch marketing and consultant acquisition | ₹0.5 L | Organic, referral, local outreach |
-| Contingency (about 15%) | ₹1.5 L | |
-| **Estimated total (one-time)** | **about ₹11.8 L** | Realistic range **₹8–13 L** |
-
-If your own team writes the code and portal, the cash cost falls to about **₹4.5–6 L** (legal, accountant, clinical review, security review, accounts, marketing, contingency).
+| Contingency (about 15%) | ₹0.7 L | |
+| **Estimated total (one-time cash)** | **about ₹5.2 L** | Realistic range **₹4–6.5 L**; about ₹3.7 L if you skip the optional insurance and the security review (not recommended) |
 
 ### Recurring and platform costs (first year)
 
@@ -195,14 +192,14 @@ If your own team writes the code and portal, the cash cost falls to about **₹4
 ### Total first-year cash (before any revenue)
 | | Estimate |
 |---|---|
-| Hire developers | **about ₹9.5–15.5 L** (one-time ₹8–13 L plus fixed running ₹1.5–2.5 L) |
-| Own team writes the code | **about ₹6–8.5 L** (one-time ₹4.5–6 L plus fixed running ₹1.5–2.5 L) |
+| **You build it** | **about ₹5.5–9 L** (one-time ₹4–6.5 L plus fixed running ₹1.5–2.5 L); central estimate about ₹7 L |
+| Optional: hire a contractor for the consultant portal only | add about ₹0.5–1 L if you want help with that piece |
 
 ### Illustrative unit economics (not a forecast)
 At an average fee of ₹800, a 20% commission and 300 paid sessions a month: sales about ₹2.4 L per month, commission about ₹48 k, less gateway fees and video cost, so roughly ₹30–35 k per month net before support costs `[VERIFY all inputs]`. At these volumes the platform's own running costs are the break-even driver, so the commission rate and volume matter more than any single fixed cost.
 
 ### What I left out to stay minimal
-Custom analytics; full admin analytics; reviews and ratings; chat recording; group sessions; subscriptions or packs; push-notification server; Hindi and regional languages; paid marketing beyond the launch budget; a dedicated QA hire; an extensive penetration test.
+Hired developers; custom analytics; full admin analytics; reviews and ratings; chat recording; group sessions; subscriptions or packs; push-notification server; Hindi and regional languages; paid marketing beyond the launch budget; a dedicated QA hire; an extensive penetration test.
 
 ---
 
