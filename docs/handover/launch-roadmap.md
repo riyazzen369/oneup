@@ -16,9 +16,9 @@ Purpose: take OneUP from the current demo-mode build (0.3.0+28) to live listings
 | 4 | **Admin and consultant portal** | One separate web portal with two roles (admin, consultant). Section 5. |
 | 5 | **India only** | English at launch. Stores set to India. INR only. India rules apply (DPDP Act, GST, telemedicine, SMS registration). |
 | 6 | **Publisher: Stellar Agents** | See "Must confirm". |
-| 9 | **You are the developer** (confirmed) | No developer or contractor cost in the budget. The timeline is one person's schedule. |
 | 7 | **Doctors and psychiatrists are listed at launch** (confirmed) | Gated on the lawyer's telemedicine sign-off and verified registrations; if that slips, the launch plan in section 9 (doctors in v1.1) is the fallback. |
 | 8 | **App collects payment and pays consultants out** (confirmed) | Gateway marketplace payouts, platform commission, tax set-up (section 4). |
+| 9 | **You are the developer** (confirmed) | No developer or contractor cost in the budget. The timeline is one person's schedule. |
 
 **Must confirm: legal publisher name.** Apple and Google company accounts, the payment gateway account, GST and the privacy policy must all use the same **registered legal entity** name. The project brief names *StellarOne Healthcare Pvt Ltd*; "Stellar Agents" appears on the splash screen. If "Stellar Agents" is only a brand, open the accounts under the registered company and show "Stellar Agents" as the brand. For a healthcare-adjacent app, Apple generally expects the account holder to be the legal entity providing the service `[VERIFY]`.
 
