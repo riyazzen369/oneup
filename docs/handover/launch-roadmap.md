@@ -1,8 +1,8 @@
-# OneUP: production launch roadmap, framework and budget (v2, minimal budget)
+# OneUP: production launch roadmap, framework and budget (v3: paid consults with therapists and doctors)
 
-Purpose: take OneUP from the current demo-mode build (0.3.0+28) to live listings on Google Play and the Apple App Store, India only, at the lowest sensible cost.
+Purpose: take OneUP from the current demo-mode build (0.3.0+28) to live listings on Google Play and the Apple App Store, India only, at the lowest sensible cost, **with paid per-session consultations with therapists, psychologists and doctors**.
 
-**How to read the numbers.** Prices, fees and store rules are from general knowledge, not live quotes, and have **not** been checked against current vendor pages. Items marked `[VERIFY]` must be confirmed before money is committed. Rupee figures are planning estimates (about ₹85–90 per US$), not quotes from any vendor or agency.
+**How to read the numbers.** Prices, fees, taxes, regulations and store rules are from general knowledge, not live quotes or legal advice, and have **not** been checked against current official pages. Items marked `[VERIFY]` must be confirmed (lawyer, chartered accountant, vendor pages) before money is committed. Rupee figures are planning estimates (about ₹85–90 per US$), not quotes.
 
 ---
 
@@ -10,149 +10,227 @@ Purpose: take OneUP from the current demo-mode build (0.3.0+28) to live listings
 
 | # | Decision | What it means |
 |---|---|---|
-| 1 | **Free app at launch** | No subscriptions, no in-app purchases, no payment gateway. Plus is dropped: its features are either made free or hidden. Removes the biggest cost and the biggest store-policy risk. |
-| 2 | **Real consultants at launch** | Real, verified professionals replace the SAMPLE ones. See the assumption below on how booking works with no payments. |
-| 3 | **Market is "coming soon" in v1** | No cart, checkout or orders at launch. Market tab shows a coming-soon page (optionally a wishlist or notify-me sign-up). No product, tax or medicine-licensing work in v1. |
-| 4 | **Admin: lightweight** (my decision, section 4) | Supabase dashboard for content plus one small web admin for consult requests and consultants. |
-| 5 | **India only** | English UI at launch; Hindi/regional languages later. Stores set to India only. India rules apply (DPDP Act, SMS DLT registration). |
-| 6 | **Publisher: Stellar Agents** | See "Must confirm" below. |
+| 1 | **App is free to download and use** | No subscriptions or in-app purchases for app features. Plus is dropped; its features are made free or hidden. |
+| 2 | **Real consultants at launch, paid per session** | Users pay a per-session fee when booking a therapist, psychologist or doctor. This is the only payment in v1. Full framework in section 4. |
+| 3 | **Market is "coming soon" in v1** | No cart, checkout or orders. No product, tax or medicine-licensing work in v1. |
+| 4 | **Admin and consultant portal** | One separate web portal with two roles (admin, consultant). Section 5. |
+| 5 | **India only** | English at launch. Stores set to India. INR only. India rules apply (DPDP Act, GST, telemedicine, SMS registration). |
+| 6 | **Publisher: Stellar Agents** | See "Must confirm". |
 
-**Assumption on decision 2 (please confirm):** with no payments in v1, consult booking works as a **request**. The user picks a consultant and a slot, the request goes to the consultant (and admin), and the consultant confirms. Any fee is settled directly between user and consultant outside the app. Payments inside the app can come in v1.1. Services delivered outside the app are generally treated differently from digital goods by the stores `[VERIFY]`, and your lawyer should check this model, plus consultant credentials and any telehealth rules `[VERIFY]`, before launch.
+**Must confirm: legal publisher name.** Apple and Google company accounts, the payment gateway account, GST and the privacy policy must all use the same **registered legal entity** name. The project brief names *StellarOne Healthcare Pvt Ltd*; "Stellar Agents" appears on the splash screen. If "Stellar Agents" is only a brand, open the accounts under the registered company and show "Stellar Agents" as the brand. For a healthcare-adjacent app, Apple generally expects the account holder to be the legal entity providing the service `[VERIFY]`.
 
-**Must confirm: legal publisher name.** Apple and Google company accounts require a **registered legal entity**, and the D-U-N-S record, the store account and the public privacy policy must all use the same legal name. The project brief names *StellarOne Healthcare Pvt Ltd*; "Stellar Agents" appears on the splash screen. If "Stellar Agents" is only a brand, the accounts must still be opened under the registered company name, and "Stellar Agents" can be the displayed brand. If it is a separate registered entity, tell me and the plan stays the same.
+**Why this plan is bigger than v2:** v2 assumed no payments. Paid consults add a payment marketplace (collection, payouts, refunds, tax), real video sessions, consultant onboarding and verification, a consultant-side tool, and healthcare regulation. These are the largest items in the budget and timeline.
 
 ---
 
-## 2. What the decisions remove from the earlier plan
+## 2. What exists in the app today for Consult
 
-- Plus billing, Apple In-App Purchase and Google Play Billing, and store commission: gone.
-- Payment gateway (Razorpay or similar) and refund handling: gone for v1.
-- Market commerce (cart, checkout, orders, medicine rules): gone for v1.
-- Estimated saving: about 4–6 weeks and ₹1–2 L of development, and most of the store-review risk about "demo" and payment screens.
+| Piece | State in the repo |
+|---|---|
+| Consultant types | Psychologist, therapist, nutritionist, wellness coach. **No doctor or psychiatrist type.** |
+| Consultant data | Name, bio, languages, dimensions, modes. **No fee, registration number, council, verification status, payout account.** All 8 are SAMPLE. |
+| Booking | Slots and bookings tables plus RPCs `book_sample_session` / `cancel_my_booking` (sample data, no payment link). Modes: video, audio, chat. |
+| Payment | `payment_screen.dart` is a demo. No payment SDK in `pubspec.yaml`. |
+| Session | `call_screen.dart` is a demo UI. No video provider. |
+| Consultant side | **None.** No way for a consultant to set availability, see bookings or confirm sessions. |
+| Notes | Session notes are kept on device only (good for privacy). |
 
-## 3. Framework: seven workstreams
+---
+
+## 3. Framework: eight workstreams
 
 | # | Workstream | Output |
 |---|---|---|
-| A | **Business and legal** | Company developer accounts, privacy policy, terms, DPDP notice and consent text, consultant agreement, grievance officer |
-| B | **Clinical and content** | A qualified reviewer signs off assessment questions, lessons, crisis flow and companion rules; consultant credentials verified |
-| C | **Backend** | Live Supabase project, phone OTP + Google + Sign in with Apple, RLS reviewed, backups, `companion` function with a spend cap |
-| D | **App changes for v1** | Free-mode conversion, Market coming-soon, consult request flow, hardening, crash reporting, iOS privacy manifest |
-| E | **Admin** | Supabase dashboard + small admin web page (section 4) |
-| F | **QA and beta** | Test plan, device matrix, TestFlight and Play closed test |
-| G | **Store operations** | Listings, India-only availability, privacy answers, submission, staged rollout |
-
-## 4. Admin decision (my recommendation)
-
-**What the app's workflow needs an admin to do:** confirm or decline consult requests; add and edit consultants and their availability; publish or hide articles; see counts of crisis-flag events (counts only, never message text); handle support and deletion requests.
-
-**Decision: two tiers, built only as far as v1 needs.**
-1. **Supabase Studio (free, no code)** for articles, lessons data, products catalogue and support lookups, locked down with RLS and a small number of named admins.
-2. **One small web admin page**, a separate deployment (for example `admin.<domain>`), not part of the consumer app, for consult requests and consultants. Sign-in with Supabase auth, with an `admin` role stored in a server-controlled field and enforced in RLS, so a normal user can never reach it. Every change is written to an audit table.
-
-**Why not a full admin:** roles, analytics dashboards and content editors cost ₹2 L or more and aren't needed for a free, India-only v1. They can follow when volume justifies it.
-
-**Why separate from the app:** an admin screen inside the consumer app ships its code to every user's phone and widens the attack surface on health-adjacent data.
+| A | **Business, legal and tax** | Company accounts; privacy policy; terms; marketplace terms; consultant agreement; refund policy; DPDP notice; tax set-up (section 4.6) |
+| B | **Clinical and content** | Qualified reviewer signs off questions, lessons, crisis flow, companion rules; consultant credentials verified |
+| C | **Backend** | Live Supabase; phone OTP + Google + Sign in with Apple; RLS reviewed; backups; payment and video Edge Functions; audit log |
+| D | **App changes** | Free-mode conversion; Market coming-soon; real booking, payment and video session flow; hardening; crash reporting; iOS privacy manifest |
+| E | **Consult marketplace** | Section 4: onboarding, pricing, payments, payouts, refunds, sessions |
+| F | **Admin and consultant portal** | Section 5 |
+| G | **QA, security and beta** | Test plan including payments, refunds, video; limited security review; TestFlight and Play closed test |
+| H | **Store operations** | Listings, India-only availability, health declarations, submission, staged rollout |
 
 ---
 
-## 5. Timeline: about 14 weeks (12 best case, 16 if accounts or legal slip)
+## 4. Consult marketplace framework (paid sessions)
 
-Tracks run in parallel. The critical path is **company accounts, legal documents and SMS registration**, because those depend on outside parties.
+### 4.1 Who can be listed
+| Provider | Verification required | Notes |
+|---|---|---|
+| **Psychologists / therapists / counsellors** | Government ID, qualification, professional registration (for clinical psychologists, the Rehabilitation Council of India register) `[VERIFY]`, PAN, bank account | Wellness and counselling scope. Crisis protocol mandatory. |
+| **Doctors (including psychiatrists)** | Registration with the National Medical Commission / a State Medical Council, qualification, ID, PAN, bank account `[VERIFY]` | **Telemedicine Practice Guidelines 2020** apply to registered medical practitioners `[VERIFY]`: patient consent, identity, record keeping, limits on what can be prescribed over telemedicine, display of registration number. |
+| Nutritionists, wellness coaches | ID, qualification or certification, PAN, bank | Lowest regulatory load; clearly labelled "not medical advice". |
+
+**Recommendation on doctors:** include doctors at launch **only** if your lawyer confirms the platform's obligations under telemedicine rules. The app itself must not diagnose, prescribe or sell medicines (existing project rule). A doctor may give advice and prescribe under their own licence and the guidelines, outside the app's own content. If the lawyer finds the load too heavy, launch with psychologists, therapists, nutritionists and coaches, and add doctors in v1.1. This single call moves about ₹1–2 L and 3–4 weeks.
+
+### 4.2 Consultant onboarding (all through the portal)
+Apply → upload documents → admin verifies against the public register and ID → consultant signs the agreement → completes payout KYC with the payment gateway → sets fee, languages, modes, weekly availability → admin approves → profile goes live with a **Verified** badge and registration number shown.
+
+### 4.3 Pricing and commission
+- Each consultant sets a per-session fee within a band you define (for example by type and duration).
+- The platform keeps a **commission** (for example 15–25%; your business decision).
+- Payment gateway fee is typically a percentage of each transaction `[VERIFY]` plus tax; decide whether the platform or the consultant bears it.
+- Illustration only: a ₹800 session, 20% commission = ₹160 to the platform; about ₹640 to the consultant before gateway fee, tax deductions and video cost.
+
+### 4.4 Booking and payment flow
+1. User picks consultant, mode (video, audio, chat), slot.
+2. Server **holds the slot** for about 10 minutes.
+3. User pays through the gateway checkout (UPI, cards, netbanking) `[VERIFY]`.
+4. The gateway's **webhook** (signature verified, idempotent) confirms payment; only then does the booking become *confirmed*. The app never trusts the client for payment status.
+5. Both sides get a receipt and reminders; the consultant sees it in the portal.
+6. Session happens; it is marked *completed* (consultant confirmation or automatic after the end time).
+7. Payout to the consultant after a hold period (for example 2–7 days) `[VERIFY]`, via the gateway's marketplace or split-settlement product `[VERIFY]` (for example Razorpay Route, or equivalents).
+
+**Booking states:** `pending_payment → confirmed → completed`, plus `cancelled_by_user`, `cancelled_by_consultant`, `no_show_user`, `no_show_consultant`, `refunded`, `disputed`.
+
+### 4.5 Cancellation, refunds, disputes
+Suggested starting policy (confirm with lawyer): user cancels 24 hours or more before = full refund; less than 24 hours = partial or none; consultant cancels or does not show up = full refund and a warning; technical failure of the platform's video = rebook or refund. All refunds go back through the gateway. Disputes are handled by an admin with a written outcome stored in the audit log.
+
+### 4.6 Tax and accounting `[VERIFY with a chartered accountant]`
+GST on the platform's commission; whether and how GST applies to each provider type's fee; tax deducted at source on payments to sellers on an e-commerce platform; invoices and receipts to users; consultant payout statements; annual filings. Healthcare services have different GST treatment from coaching and nutrition services, so this must be settled before pricing is final.
+
+### 4.7 The live session
+- **Video/audio provider:** use a managed SDK (for example Daily, 100ms or similar `[VERIFY]`) with short-lived room tokens created by a server function, **no recording by default**, no session content stored. Typical cost is small per participant-minute `[VERIFY]`.
+- **Chat mode:** if offered, define retention and who can read it (default: not stored on the platform beyond delivery, with notice).
+- **Cheaper fallback for launch:** a generated external meeting link. It costs nothing but gives weaker privacy and control; not recommended for health conversations.
+- **Safety:** an in-session "I need urgent help" button that opens `/crisis`; the consultant agreement includes an escalation protocol; only adults (18+) can book in v1, enforced at sign-up.
+
+### 4.8 Data and privacy
+Share only the minimum with the consultant (name, contact for the session, the reason the user typed). Consent screen before the first booking. Session notes the user makes stay on device. Consultants are bound by the agreement and by their own professional confidentiality duties. Delete-my-data must also cover bookings and payment records, subject to legal retention rules for tax records `[VERIFY]`.
+
+### 4.9 Store billing rules `[VERIFY]`
+Both stores treat digital goods differently from real-world one-to-one services. Apple's guidelines allow non-In-App-Purchase payment for person-to-person real-time services between two individuals, and Google Play's billing policy has an exception for payments for real-world services `[VERIFY the exact current wording]`. A live video session with a licensed professional is intended to fit this exception, but the app must not sell digital content, premium features or subscriptions through the gateway. Include this reasoning in the store review notes.
+
+### 4.10 Backend design
+New or changed tables (all with RLS and an audit log): `consultants` (add registration number, council, fee, status, verified_at, payout account reference), `consultant_applications`, `availability_rules`, `slots`, `bookings` (state machine above), `payments`, `refunds`, `payouts`, `payment_events` (webhook log for idempotency), `consent_records`, `audit_log`.
+Edge Functions (server-only secrets): `create-order`, `payment-webhook`, `refund`, `create-video-token`, `reminders`, `payout-report`. The service-role key and gateway secrets never reach the app.
+
+---
+
+## 5. Admin and consultant portal
+
+Because consultants now need to manage their own availability and sessions, the portal serves two roles. It is a **separate web deployment** (for example `portal.<domain>`), not part of the consumer app.
+
+| Role | Can do |
+|---|---|
+| **Consultant** | Complete onboarding; set fee and weekly availability; see upcoming sessions; join session link; mark complete; view earnings and payout status; see only their own data |
+| **Admin** | Verify and approve consultants; suspend a listing; see all bookings, payments, refunds, disputes; issue refunds; publish or hide articles and lessons; view crisis-flag **counts** only (never message text); handle support and deletion requests |
+
+Sign-in uses Supabase auth with roles stored in a server-controlled field and enforced in RLS; every admin action is written to the audit table; admins are a short named list; two-factor sign-in is required for admins `[VERIFY availability]`. Supabase Studio remains the back-up tool for content.
+
+---
+
+## 6. Timeline: about 18–20 weeks (16 best case, 24 if accounts, gateway activation or legal slip)
+
+Tracks run in parallel. The **critical path** is: company documents → D-U-N-S → Apple/Google organization accounts, and company documents → payment gateway business verification and marketplace-payout activation `[VERIFY: can take weeks]`, plus legal documents and SMS registration.
 
 | Phase | Weeks | Work | Exit gate |
 |---|---|---|---|
-| **0. Accounts and decisions** | 0–2 | Confirm legal entity; start **D-U-N-S** (free, can take days to weeks `[VERIFY]`); enrol Apple Developer Program and Google Play Console as an organization; create Supabase Pro project; buy domain; start **SMS DLT registration** for OTP `[VERIFY]`; engage lawyer and clinical reviewer | Both store accounts approved; Supabase live |
-| **1. Backend and auth** | 1–6 | Apply migrations; RLS review with Supabase advisors; phone OTP, Google, **Sign in with Apple** `[VERIFY]`; redirect URL and Android deep link tested on real devices; backups; staging and production; `companion` function with rate limit and cost cap | Sign up, assess, sync, delete my data, and sign back in, on both platforms |
-| **2. Free-mode conversion** | 3–8 | Make Plus features free or hide them; remove demo checkout and "demo" labels; Market becomes coming-soon; consult request flow replaces demo payment; remove or replace every SAMPLE item | No demo payment or SAMPLE content reachable in a release build |
-| **3. Content, clinical, legal** | 1–10 | Clinical review of all questions, bands, crisis keywords, `/crisis` resources and 50 lessons; resolve every `[VERIFY]`; onboard and verify real consultants (credentials, written consent to be listed, agreement); privacy policy, terms, DPDP consent, grievance officer; public support page | Written sign-off from clinical reviewer and lawyer |
-| **4. Admin v1** | 5–9 | Admin role and RLS, consult-request and consultant pages, audit log, deployed behind sign-in | Admin can confirm a real request end to end |
-| **5. Hardening** | 6–10 | Release build must **fail** without a real keystore; Play App Signing; crash reporting; iOS `PrivacyInfo.xcprivacy`; set real `APP_STORE_APPLE_ID`; accessibility and low-end Android check; web account-deletion page | Clean release builds for both stores |
-| **6. QA and beta** | 8–12 | Regression pass; device matrix (about 6 Android, 4 iPhone); TestFlight and **Google Play closed test**. Start the closed test by week 8 because it may need to run for a minimum number of days before production `[VERIFY]` | No open critical or high bugs |
-| **7. Submission and launch** | 11–14 | Listings, screenshots, privacy and Data-safety answers, Health apps declaration `[VERIFY]`, age rating, reviewer demo account and notes; **India only** availability; staged rollout | Both apps live in India |
+| **0. Accounts and decisions** | 0–3 | Confirm legal entity; start D-U-N-S; enrol Apple and Google as organization; **apply for the payment gateway with marketplace payouts**; create Supabase Pro; buy domain; start SMS DLT registration `[VERIFY]`; engage lawyer, chartered accountant and clinical reviewer; start recruiting consultants | Store accounts approved; gateway application submitted; consultant shortlist |
+| **1. Backend and auth** | 1–7 | Migrations applied; RLS reviewed; phone OTP, Google, Sign in with Apple `[VERIFY]`; deep link tested on devices; backups; staging and production | Sign up, assess, sync, delete my data, sign back in, on both platforms |
+| **2. Free-mode conversion** | 3–9 | Plus features made free or hidden; demo checkout removed; Market coming-soon; all SAMPLE content replaced or removed | No demo payment or SAMPLE content reachable in a release build |
+| **3. Consult marketplace backend** | 5–12 | Tables, booking state machine, payment order and webhook functions, refunds, payouts, video token function, audit log; sandbox payments | Test purchase, refund and payout work end to end in sandbox |
+| **4. Consult app and portal** | 8–15 | Real booking and payment screens, receipts, real video session screen, my-sessions states; consultant and admin portal; consultant onboarding flow | A real test consultant is onboarded, booked, paid, sessioned, paid out |
+| **5. Content, clinical, legal, tax** | 1–14 | Clinical review; consultant verification and agreements; marketplace terms; refund policy; tax set-up; privacy and consent | Written sign-off from clinical reviewer, lawyer and CA |
+| **6. Hardening and security** | 11–16 | Release build fails without keystore; Play App Signing; crash reporting; iOS privacy manifest; accessibility; **limited security review of auth, RLS, payments, webhooks** | Clean release builds; no open high security findings |
+| **7. QA and beta** | 13–18 | Regression; payments sandbox then **a small live-money pilot with a few real consultants and friendly users**; TestFlight and Play closed test (start by week 12 so any required minimum test period finishes in time `[VERIFY]`) | No open critical or high bugs; at least one full real-money session settled and reconciled |
+| **8. Submission and launch** | 17–20 | Listings, privacy and Data-safety answers, health declarations `[VERIFY]`, reviewer notes with a demo account and the licensing and payment explanation; **India only**; staged rollout | Both apps live in India |
 
-Expect one or two review rounds per store; health-adjacent apps often get questions about medical claims.
+Expect one or two review rounds per store; apps connecting users to healthcare professionals draw closer review.
 
 ---
 
-## 6. Store checklist (both stores, India only)
+## 7. Store checklist (both stores, India only)
 
 - Organization accounts under the registered legal name; territory set to **India** only.
-- Public privacy policy, terms and support URLs; in-app **and** web account deletion; crisis help always free and reachable; the disclaimer *"OneUp is for wellness awareness, not medical diagnosis"* kept consistent; no diagnosis or treatment claims.
-- **Google:** upload key plus Play App Signing; AAB; Data safety form; Health apps declaration; content rating; current target SDK `[VERIFY]`; closed-test requirement met.
+- Public privacy policy, terms and support URLs; in-app **and** web account deletion; crisis help always free and reachable; no diagnosis or treatment claims by the app itself; consistent disclaimer.
+- Review notes explaining: consultants are verified, licensed professionals; payments are for real-world one-to-one services; no digital goods are sold through the gateway; how a reviewer can see the booking flow (demo account and test mode).
+- **Google:** upload key plus Play App Signing; AAB; Data safety form; Health apps declaration; content rating; current target SDK; closed-test requirement `[VERIFY]`.
 - **Apple:** App Store Connect record; privacy labels; `PrivacyInfo.xcprivacy`; Sign in with Apple if Google sign-in stays; TestFlight build; age rating; export-compliance answer.
-- No payment, subscription or purchase screens in the build at all.
 
 ---
 
-## 7. Budget: minimum viable launch (India only, free app)
+## 8. Budget: minimum viable paid-consult launch (India only)
 
-All INR, **planning estimates** built on stated assumptions `[VERIFY with quotes]`.
+All INR, **planning estimates** `[VERIFY with quotes]`.
 
 ### One-time and project costs
 
 | Item | Estimate | Assumption |
 |---|---|---|
-| Flutter developer: backend integration, free-mode conversion, consult requests, hardening, store submission | ₹2.4 L | 1 developer for 3 months (about ₹80 k per month) |
-| Admin v1 (small web page, roles, audit log) | ₹0.5 L | Built by the same developer, about 1–2 weeks |
-| QA | ₹0.3 L | Internal team plus a small paid device or tester pool |
-| Store graphics, screenshots, listing text | ₹0.3 L | Mostly in-house with free design tools |
-| Legal | ₹0.6 L | Privacy policy, terms, DPDP consent, consultant agreement, one review |
-| Clinical content review | ₹0.8 L | One qualified psychologist reviewer, honorarium; consultants themselves are onboarded separately |
-| Security test | ₹0 | Skipped in the minimum plan; use Supabase advisors and an internal RLS checklist |
-| Launch marketing | ₹0.3 L | Organic launch, referral, local outreach |
-| Contingency (about 15%) | ₹0.7 L | |
-| **Estimated total (one-time)** | **about ₹5.9 L** | Realistic range **₹4.5–6.5 L** |
+| Flutter developer: backend integration, free-mode conversion, booking, payment and video screens, hardening, store submission | ₹4.0 L | 1 developer, 5 months (about ₹80 k per month) |
+| Backend and portal developer (Edge Functions, webhooks, payouts, consultant and admin portal) | ₹1.5 L | About 2 months, part of it by the same developer if skilled |
+| QA, including payment, refund and video testing | ₹0.5 L | |
+| Store graphics, screenshots, listing text | ₹0.4 L | Mostly in-house |
+| Legal (marketplace terms, consultant agreement, refund policy, privacy, DPDP, telemedicine review) | ₹1.2 L | |
+| Chartered accountant (GST, TDS, invoicing set-up) | ₹0.3 L | |
+| Clinical content review | ₹0.8 L | One qualified psychologist reviewer |
+| Limited security review (auth, RLS, payments) | ₹0.75 L | Strongly recommended before real money moves |
+| Insurance (cyber or professional indemnity) | ₹0.3 L | Optional; `[VERIFY]` need and price |
+| Launch marketing and consultant acquisition | ₹0.5 L | Organic, referral, local outreach |
+| Contingency (about 15%) | ₹1.5 L | |
+| **Estimated total (one-time)** | **about ₹11.8 L** | Realistic range **₹8–13 L** |
 
-If your own team writes the code and content, the cash cost falls to roughly **₹2.5–3 L** (legal, clinical review, accounts, SMS registration, marketing, contingency).
+If your own team writes the code and portal, the cash cost falls to about **₹4.5–6 L** (legal, accountant, clinical review, security review, accounts, marketing, contingency).
 
-### Platform and running costs (first year)
+### Recurring and platform costs (first year)
 
 | Item | Estimate | Note |
 |---|---|---|
 | Apple Developer Program | about US$99 per year (about ₹8.7 k) | `[VERIFY]` |
 | Google Play Console | about US$25 once (about ₹2.1 k) | `[VERIFY]` |
-| Supabase Pro (production) | about US$25 per month (about ₹25 k per year) | The free tier pauses after inactivity and has no backups; not suitable for health-adjacent data. `[VERIFY]` |
-| Domain and web hosting | about ₹1–3 k | Static hosting for the admin page and policy pages on a free tier `[VERIFY]` |
-| SMS OTP | about ₹7 k DLT registration plus about ₹10 k for early usage | India DLT rules, per-SMS price varies `[VERIFY]` |
-| AI companion | about ₹3 k per month capped (about ₹36 k per year) | Hard monthly cap on the server. Can be switched off in v1 to save this. |
-| CI builds (Codemagic) | ₹0 to start | Free tier may cover launch builds `[VERIFY]` |
+| Supabase Pro (production) | about US$25 per month (about ₹25 k per year) | Plus a staging project on the free tier; `[VERIFY]` |
+| Domain, web hosting for portal and policy pages | about ₹3–10 k | Free hosting tiers may be enough `[VERIFY]` |
+| SMS OTP (India) | about ₹7 k DLT registration plus about ₹10–20 k early usage | `[VERIFY]` |
+| AI companion | about ₹3 k per month capped (about ₹36 k per year) | Hard cap; can be switched off for v1 |
+| Video sessions | tens of rupees per session | Per participant-minute pricing `[VERIFY]`; free minute tiers may cover early volume |
+| Payment gateway fee | percentage of each payment `[VERIFY]` | Passed through or built into the commission |
+| CI builds (Codemagic) | ₹0 to start | `[VERIFY]` |
 | Crash reporting and analytics | ₹0 | Free tiers `[VERIFY]` |
-| Payment gateway and store commission | **₹0** | No payments in v1 |
-| **Estimated first-year running cost** | **about ₹0.9–1.2 L** | About ₹0.5 L if the AI companion is off |
+| Support and operations | ₹0.3–0.6 L per month once live | Verification of new consultants, refunds, disputes |
+| **Estimated first-year fixed running cost** | **about ₹1.5–2.5 L**, plus per-session video and gateway fees | Excludes support salaries |
 
-### Total first-year cash
-
+### Total first-year cash (before any revenue)
 | | Estimate |
 |---|---|
-| Minimum viable launch (hire one developer) | **about ₹5.4–7.7 L** (one-time ₹4.5–6.5 L plus first-year running ₹0.9–1.2 L) |
-| Own team builds the code | **about ₹3.4–4.2 L** (one-time ₹2.5–3 L plus running ₹0.9–1.2 L) |
+| Hire developers | **about ₹9.5–15.5 L** (one-time ₹8–13 L plus fixed running ₹1.5–2.5 L) |
+| Own team writes the code | **about ₹6–8.5 L** (one-time ₹4.5–6 L plus fixed running ₹1.5–2.5 L) |
 
-For comparison, the earlier plan's "Lean" one-time estimate was about ₹5.6 L. This plan costs about the same but delivers more (real consultants and an admin), because payments and Market commerce are out of v1.
+### Illustrative unit economics (not a forecast)
+At an average fee of ₹800, a 20% commission and 300 paid sessions a month: sales about ₹2.4 L per month, commission about ₹48 k, less gateway fees and video cost, so roughly ₹30–35 k per month net before support costs `[VERIFY all inputs]`. At these volumes the platform's own running costs are the break-even driver, so the commission rate and volume matter more than any single fixed cost.
 
-### What I deliberately left out to stay minimal
-Custom full admin; independent penetration test; paid analytics; payment gateway; Hindi and regional languages; push-notification server (local reminders already work); dedicated QA hire; paid marketing.
+### What I left out to stay minimal
+Custom analytics; full admin analytics; reviews and ratings; chat recording; group sessions; subscriptions or packs; push-notification server; Hindi and regional languages; paid marketing beyond the launch budget; a dedicated QA hire; an extensive penetration test.
 
 ---
 
-## 8. Top risks (updated)
+## 9. Staged option to lower risk and cost
+If cash or time is tight, ship in two steps without changing the framework:
+- **v1.0:** app free; paid sessions with **psychologists, therapists, nutritionists and coaches only** (no doctors); Market coming-soon.
+- **v1.1 (after about 6–8 weeks):** add doctors and psychiatrists once the lawyer's telemedicine review is complete; add reviews, packs and Hindi.
+This removes the heaviest regulatory item from the first store review and keeps the first-year cash toward the lower end of the ranges above.
+
+---
+
+## 10. Top risks (updated)
 
 | Risk | Mitigation |
 |---|---|
-| Real consultants and clinical liability | Verify credentials, written agreement, clear scope ("wellness, not treatment"), crisis path first, lawyer review |
-| Store rejection for medical claims or missing declarations | Consistent disclaimer; complete health declarations; clear reviewer notes |
-| Leftover demo or SAMPLE content | A release-build test that fails if any SAMPLE or demo string is reachable |
-| Entity and D-U-N-S delays | Start in week 0; the legal name must match everywhere |
-| Missing Sign in with Apple | Add it with Google sign-in |
-| DPDP and health-data compliance | Consent records, deletion, breach plan, lawyer review |
-| Admin access abuse | Server-enforced role, audit log, named admins only, no message text exposed |
-| AI companion cost or unsafe replies | Server-side key, rate limit, spend cap, rules in `spec.json`; or switch it off for v1 |
-| Debug-signed or leaked-secret build | Release fails without a keystore; secrets only in CI variables |
+| Healthcare regulation (telemedicine rules, professional registration) | Verify every registration; lawyer review; no in-app prescribing; doctors in v1.1 if needed |
+| Payments and money handling (split payouts, refunds, tax) | Marketplace-capable gateway, webhook-only confirmation, reconciliation report, CA sign-off, small live pilot before launch |
+| Store rejection (medical claims, payment rules, demo content) | Review notes explaining the real-world-service exception; remove all SAMPLE and demo content; consistent disclaimer |
+| Consultant quality or misconduct | Verification, agreement, suspension tool, audit log, complaint route |
+| Crisis handling in or around sessions | Clinical sign-off; urgent-help button; consultant escalation protocol; 18+ only |
+| Gateway activation delay | Apply in week 0; sandbox work meanwhile |
+| Entity and D-U-N-S delays | Start in week 0; legal name must match everywhere |
+| Admin or consultant data access abuse | Server-enforced roles, audit log, least-privilege RLS, no message text exposed |
+| Debug-signed or leaked-secret build | Release fails without a keystore; secrets only in CI and server variables |
+| AI companion cost or unsafe replies | Server-side key, rate limit, spend cap, rules in `spec.json`; or off for v1 |
 
-## 9. First 14 days
-
-1. Confirm the legal entity (section 1) and start D-U-N-S, Apple and Google enrolment.
-2. Create the Supabase Pro project (separate or paid org) and buy the domain.
-3. Start SMS DLT registration; engage the lawyer and the clinical reviewer.
-4. Shortlist the real consultants and start collecting credentials and consent.
-5. Start the code changes I can do now: release build fails without keystore, free-mode conversion plan, Market coming-soon screen, iOS privacy manifest, crash reporting.
+## 11. First 14 days
+1. Confirm the legal entity and start D-U-N-S, Apple and Google enrolment.
+2. Apply for a payment gateway account with marketplace payouts `[VERIFY product name and eligibility]`.
+3. Create the Supabase Pro project and buy the domain; start SMS DLT registration.
+4. Engage the lawyer, the chartered accountant and the clinical reviewer; decide commission and refund policy.
+5. Shortlist 5–10 real consultants (mix of psychologists/therapists, plus doctors if included at launch) and start collecting their documents and consent.
+6. Start the code work that is safe now: release build fails without keystore, Market coming-soon, iOS privacy manifest, crash reporting.
