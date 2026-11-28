@@ -17,7 +17,7 @@ Version in `pubspec.yaml`: **0.3.0+28**. Do not bump it unless the product owner
 - Flutter **3.24.5** (Dart `>=3.4.0 <4.0.0`; CI pins 3.24.5), Material 3, Impeller on
 - State: flutter_riverpod 2.x — `lib/core/router/app_router.dart` and feature providers
 - Navigation: go_router 14, `StatefulShellRoute` tabs: Home · Games · Learn · Market · Consult · Profile
-- Backend: optional Supabase. Keys via `--dart-define` or `--dart-define-from-file=env.json` (`lib/core/config/env.dart`). Names only: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `GOOGLE_WEB_CLIENT_ID`. Empty keys → **demo mode** (any 10-digit phone, OTP `123456`, data on device)
+- Backend: optional Supabase. Keys via `--dart-define` or `--dart-define-from-file=env.json` (`lib/core/config/env.dart`). Names only: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `GOOGLE_WEB_CLIENT_ID`, optional `SENTRY_DSN` (crash reporting; off when empty). Empty keys → **demo mode** (any 10-digit phone, OTP `123456`, data on device)
 - Security: flutter_secure_storage + `cryptography` AES-GCM (`lib/features/assess/data/answer_crypto.dart`)
 - Games: custom Ticker + CustomPainter, no Flame
 - IDs: Android / iOS `in.stellarone.oneup`
@@ -35,7 +35,7 @@ assets/content/    learn.json (50 lessons), articles.json
 assets/companion/  spec.json
 supabase/migrations/   intended schema — not applied to a live project as of this handover
 supabase/functions/companion/   Edge Function source (AI keys are server secrets, never in the app)
-test/              54 Dart test files (unit, widget, flow, preview)
+test/              55 Dart test files (unit, widget, flow, preview)
 ```
 
 Pattern: `data/` → `domain/` → `ui/` where those folders exist. Keep business logic out of widgets.
@@ -52,7 +52,7 @@ Reflections go through `crisis_detector.dart` → `/crisis`.
 
 1. No medical diagnosis or treatment advice (UI, companion, lessons).
 2. Never invent medical facts or statistics. Mark unverified material `[VERIFY]`.
-3. Products, courses, consultants, Plus prices, experts and org data are **SAMPLE**; checkout and payment are **demo only**. Medicines are consult-first, never sold directly.
+3. Products, courses, consultants, Plus prices, experts and org data are **SAMPLE**; checkout and payment are **demo only**. Market is "coming soon" in v1 (`kMarketLive = false` in `lib/features/market/market_flags.dart`; `/market/...` sub-routes redirect to the Market tab). Medicines are consult-first, never sold directly.
 4. Questions stay original (not copied from copyrighted scales).
 5. Privacy: consent before collection, minimal data, encrypted storage, working delete-my-data, disclaimer before assessment.
 6. Crisis safety always wins.
@@ -66,7 +66,7 @@ flutter pub get
 flutter run                              # demo
 flutter run --dart-define-from-file=env.json
 flutter run -d chrome
-flutter build apk --release --target-platform android-arm64
+flutter build apk --release --target-platform android-arm64   # needs android/key.properties; for a local smoke test only: ONEUP_ALLOW_DEBUG_SIGNING=1
 flutter build web --release
 flutter analyze
 flutter test

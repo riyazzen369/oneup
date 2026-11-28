@@ -89,7 +89,7 @@ On-device secrets and user data go through `flutter_secure_storage` (`SecureStor
 | Home | `/home` | `HomePage` |
 | Games | `/games` | `GamesPage` |
 | Learn | `/learn` | `LearnPage` |
-| Market | `/market` | `MarketPage` |
+| Market | `/market` | `MarketComingSoonPage` (v1); `MarketPage` when `kMarketLive` is true |
 | Consult | `/consult` | `ConsultPage` |
 | Profile | `/profile` | `ProfilePage` |
 

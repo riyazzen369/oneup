@@ -49,9 +49,23 @@ android {
 
     buildTypes {
         release {
-            // Self-generated demo key (android/key.properties, not for Play Store).
+            // Real upload key from android/key.properties. Without one this falls back to the
+            // debug key, which the guard below only allows when explicitly opted in.
             signingConfig = keystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
         }
+    }
+}
+
+// Store safety: a release APK/AAB must never be debug-signed by accident (Play rejects it, and a
+// debug-signed build must not be distributed). For a local smoke test only, opt in with:
+//   ONEUP_ALLOW_DEBUG_SIGNING=1 flutter build apk --release
+gradle.taskGraph.whenReady { graph ->
+    def buildsRelease = graph.allTasks.any { it.project == project && it.name ==~ /(assemble|bundle)Release.*/ }
+    if (buildsRelease && !keystoreFile.exists() && System.getenv("ONEUP_ALLOW_DEBUG_SIGNING") != "1") {
+        throw new GradleException(
+            "Release build blocked: android/key.properties is missing, so the build would be signed with the " +
+            "debug key. Add the upload keystore (see docs/handover/deploy.md), or for a local smoke test only " +
+            "set ONEUP_ALLOW_DEBUG_SIGNING=1.")
     }
 }
 

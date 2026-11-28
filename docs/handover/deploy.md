@@ -14,7 +14,7 @@ Supabase keys in CI builds are intentionally **empty**, so shipped CI artefacts 
 
 ## Android (APK / AAB) and signing
 
-Local release signing is in `android/app/build.gradle`. If `android/key.properties` exists, the release build type uses the `release` signing config; otherwise it falls back to the debug key.
+Local release signing is in `android/app/build.gradle`. If `android/key.properties` exists, the release build type uses the `release` signing config. **Without it, `assembleRelease` / `bundleRelease` now fail** (a guard in the same file) so a debug-signed build cannot be shipped by accident. For a local smoke test only, set `ONEUP_ALLOW_DEBUG_SIGNING=1`. Debug builds are unaffected. The guard logic was tested in an isolated Gradle project; a full Android build was not run in the sandbox (no Android SDK).
 
 `key.properties` **must stay local** (already gitignored). Expected **key names** (never commit values):
 
@@ -25,7 +25,7 @@ keyAlias
 keyPassword
 ```
 
-The keystore file itself (`*.jks` / `*.keystore`) is gitignored. Sir holds the keystore privately. This tree’s Gradle comment describes a self-generated **demo** key, not a Play Store upload key. Do not commit the store or the properties file. Do not put passwords in chat or in this repo.
+The keystore file itself (`*.jks` / `*.keystore`) is gitignored. Sir holds the keystore privately. Any key used locally is a demo key unless Sir provides the real Play upload keystore. Do not commit the store or the properties file. Do not put passwords in chat or in this repo.
 
 ```bash
 # Debug / run

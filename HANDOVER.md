@@ -81,7 +81,7 @@ VS Code: open the repo folder, install the recommended Dart and Flutter extensio
 | Auth | Demo OTP `123456` when keys are empty. Google sign-in throws in demo mode. Android and iOS both declare the `in.stellarone.oneup://login-callback` scheme (Android not yet tested on a device) |
 | OneUP Plus (#9) | Local encrypted entitlement, 7-day trial, SAMPLE prices (₹149/month, ₹1,299/year, both `[VERIFY]`). No billing SDK |
 | Plus services (#9b) | SAMPLE expert consultation, 1-on-1 coaching, “Picked for you”, reports dashboard, priority support. Requests stay on device. Crisis help stays free |
-| Marketplace | SAMPLE catalogue, cart, wishlist, **demo checkout only** (no payment). Consult-only “medicines” are not sold directly |
+| Marketplace | **"Coming soon" in v1** (`kMarketLive = false`; all `/market/...` sub-routes redirect to the tab). The SAMPLE catalogue, cart, wishlist and demo checkout remain in the code for later. Consult-only “medicines” are never sold directly |
 | Consult | SAMPLE consultants, demo booking/payment, call screen is a UI shell (round icons respond to taps; not a real call) |
 | Experts (#15) | SAMPLE advisory board, methodology, “Reviewed-by” badges, local “Report an issue”. Not real people or credentials |
 | B2B / org (#10) | Demo join via code `STELLAR-DEMO`, k=5 anonymous dashboard, book-a-demo form — all local, SAMPLE data |
@@ -93,7 +93,7 @@ VS Code: open the repo folder, install the recommended Dart and Flutter extensio
 
 - Real payment gateway (for example Razorpay) and a real catalogue/orders backend
 - Real consultant onboarding, verification, scheduling, or video calls
-- Analytics, crash reporting, push notifications (beyond local ritual/report reminders)
+- Analytics and push notifications (beyond local ritual/report reminders). Crash reporting is wired (Sentry, privacy-scrubbed) but **off until `SENTRY_DSN` is set**; disclose it in the privacy policy first
 - Accessibility audit, localisation (Hindi and regional languages)
 - App Store / Play Store listings and production signing accounts wired up
 - Windows / macOS / Linux desktop targets

@@ -35,6 +35,8 @@ import '../../features/learn/learn_page.dart';
 import '../../features/learn/lesson_reader.dart';
 import '../../features/games/games_page.dart';
 import '../../features/games/game_screens.dart';
+import '../../features/market/market_coming_soon.dart';
+import '../../features/market/market_flags.dart';
 import '../../features/market/market_page.dart';
 import '../../features/market/market_screens.dart';
 import '../../features/market/market_category.dart';
@@ -50,6 +52,10 @@ import '../../features/consult/ui/call_screen.dart';
 import '../../features/companion/ui/companion_screen.dart';
 import '../safety/crisis_screen.dart';
 import '../../features/referral/referral_ui.dart';
+
+/// While Market is "coming soon", every /market/... sub-route (product, cart, checkout, orders)
+/// redirects to the Market tab, so no deep link reaches the demo checkout.
+String? _marketGate(BuildContext context, GoRouterState state) => kMarketLive ? null : Routes.market;
 
 class Routes {
   static const splash = '/';
@@ -161,12 +167,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           builder: (_, s) => s.extra is Booking ? BookingConfirmedScreen(booking: s.extra! as Booking) : const NotFoundScreen()),
       GoRoute(path: '/consult/sessions', builder: (_, __) => const MySessionsScreen()),
       GoRoute(path: '/consult/call/:id', builder: (_, s) => CallScreen(bookingId: s.pathParameters['id']!)),
-      GoRoute(path: '/market/p/:id', builder: (_, s) => ProductScreen(id: s.pathParameters['id']!)),
-      GoRoute(path: '/market/c/:name', builder: (_, s) => CategoryScreen(name: s.pathParameters['name']!)),
-      GoRoute(path: '/market/cart', builder: (_, __) => const CartScreen()),
-      GoRoute(path: '/market/checkout', builder: (_, __) => const CheckoutScreen()),
-      GoRoute(path: '/market/orders', builder: (_, __) => const OrdersScreen()),
-      GoRoute(path: '/market/wishlist', builder: (_, __) => const WishlistScreen()),
+      GoRoute(path: '/market/p/:id', redirect: _marketGate, builder: (_, s) => ProductScreen(id: s.pathParameters['id']!)),
+      GoRoute(path: '/market/c/:name', redirect: _marketGate, builder: (_, s) => CategoryScreen(name: s.pathParameters['name']!)),
+      GoRoute(path: '/market/cart', redirect: _marketGate, builder: (_, __) => const CartScreen()),
+      GoRoute(path: '/market/checkout', redirect: _marketGate, builder: (_, __) => const CheckoutScreen()),
+      GoRoute(path: '/market/orders', redirect: _marketGate, builder: (_, __) => const OrdersScreen()),
+      GoRoute(path: '/market/wishlist', redirect: _marketGate, builder: (_, __) => const WishlistScreen()),
       GoRoute(path: '/companion', builder: (_, __) => const CompanionScreen()),
       GoRoute(path: '/games/:id', builder: (_, s) => gameScreen(s.pathParameters['id']!)),
       GoRoute(path: '/crisis', builder: (_, __) => const CrisisScreen()),
@@ -179,7 +185,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [GoRoute(path: Routes.home, builder: (_, __) => const HomePage())]),
           StatefulShellBranch(routes: [GoRoute(path: Routes.games, builder: (_, __) => const GamesPage())]),
           StatefulShellBranch(routes: [GoRoute(path: Routes.learn, builder: (_, __) => const LearnPage())]),
-          StatefulShellBranch(routes: [GoRoute(path: Routes.market, builder: (_, __) => const MarketPage())]),
+          StatefulShellBranch(routes: [GoRoute(path: Routes.market, builder: (_, __) => kMarketLive ? const MarketPage() : const MarketComingSoonPage())]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: '/consult',

@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
+import '../market/market_flags.dart';
 import '../../core/widgets/fx.dart';
 import '../../core/services/haptics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -113,6 +114,7 @@ class DimensionDetailScreen extends ConsumerWidget {
             onTap: Haptics.tap(() => context.go('/learn')),
           ),
         ),
+        if (kMarketLive) ...[
         Card(
           child: ListTile(
             leading: const Icon(Icons.storefront_rounded),
@@ -122,6 +124,7 @@ class DimensionDetailScreen extends ConsumerWidget {
             onTap: Haptics.tap(() => context.go('/market')),
           ),
         ),
+        ],
       ]),
     );
   }

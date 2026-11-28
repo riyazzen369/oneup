@@ -11,12 +11,15 @@ import 'core/config/env.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/motion.dart';
+import 'core/services/crash_reporting.dart';
 import 'core/services/settings_service.dart';
 import 'core/services/haptics.dart';
 import 'features/ritual/ritual_reminders.dart';
 import 'features/ritual/ritual_settings.dart';
 
-Future<void> main() async {
+Future<void> main() => CrashReporting.run(_start);
+
+Future<void> _start() async {
   WidgetsFlutterBinding.ensureInitialized();
   await applyHighRefreshRate();
   if (Env.isConfigured) {
