@@ -22,6 +22,7 @@ This handover covers front end, back end, design, deploy and access. Read the ar
 | Back end | [docs/handover/backend.md](docs/handover/backend.md) |
 | Design | [docs/handover/design.md](docs/handover/design.md) |
 | Deploy | [docs/handover/deploy.md](docs/handover/deploy.md) |
+| Launch roadmap and budget | [docs/handover/launch-roadmap.md](docs/handover/launch-roadmap.md) |
 | Access | [docs/handover/access.md](docs/handover/access.md) |
 
 Related files already in the repo:
